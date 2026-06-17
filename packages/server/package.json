@@ -3,7 +3,7 @@
   "main": "src/index.ts",
   "scripts": {
     "dev": "bun run --hot src/index.ts",
-    "db:local": "turso dev --db-file local.db",
+    "db:local": "echo 'Using local SQLite database (local.db)'",
     "db:push": "drizzle-kit push",
     "db:studio": "drizzle-kit studio",
     "wrangler:dev": "wrangler dev",
@@ -15,6 +15,7 @@
     "@libsql/client": "^0.14.0",
     "@trpc/server": "^11.0.0",
     "better-auth": "^1.2.4",
+    "better-sqlite3": "^12.11.1",
     "drizzle-orm": "^0.38.4",
     "hono": "^4.7.5",
     "zod": "^3.24.2"

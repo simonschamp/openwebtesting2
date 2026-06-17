@@ -7,6 +7,8 @@ import { appRouter } from "./routers/index";
 import { createContext } from "./lib/context";
 import { logger } from "hono/logger";
 
+const corsOrigin = process.env.CORS_ORIGIN ?? "http://localhost:3001";
+
 type Bindings = {
   FOO: string;
 };
@@ -17,10 +19,12 @@ const app = new Hono<{
 
 app.use(logger());
 
+app.get("/", (c) => c.text("Better-T-Stack API running"));
+
 app.use(
   "/*",
   cors({
-    origin: process.env.CORS_ORIGIN!,
+    origin: corsOrigin,
     allowMethods: ["GET", "POST", "OPTIONS"],
     allowHeaders: ["Content-Type", "Authorization"],
     credentials: true,
