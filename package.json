@@ -11,6 +11,17 @@
     "dev:server": "bun run --filter @better-t/server dev",
     "db:local": "bun run --filter @better-t/server db:local",
     "db:push": "bun run --filter @better-t/server db:push",
+    "test": "node selentests/test.js && node selentests/cleanup.js",
+    "test:wait": "wait-on http://localhost:3001 && node selentests/test.js",
     "clean": "rm -rf node_modules packages/client/node_modules packages/server/node_modules bun.lock packages/client/bun.lock packages/server/bun.lock"
+  },
+  "dependencies": {
+    "selenium-webdriver": "^4.45.0"
+  },
+  "devDependencies": {
+    "chromedriver": "^149.0.3",
+    "concurrently": "^10.0.3",
+    "cross-env": "^10.1.0",
+    "wait-on": "^9.0.10"
   }
 }

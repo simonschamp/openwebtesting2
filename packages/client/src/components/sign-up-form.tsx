@@ -124,7 +124,7 @@ export default function AuthForm() {
                 <FormItem>
                   <FormLabel>Name</FormLabel>
                   <FormControl>
-                    <Input {...field} />
+                    <Input data-testid="name-input" {...field} />
                   </FormControl>
                   <FormMessage />
                 </FormItem>
@@ -138,7 +138,7 @@ export default function AuthForm() {
               <FormItem>
                 <FormLabel>Email</FormLabel>
                 <FormControl>
-                  <Input type="email" {...field} />
+                  <Input type="email" data-testid="email-input" {...field} />
                 </FormControl>
                 <FormMessage />
               </FormItem>
@@ -151,13 +151,17 @@ export default function AuthForm() {
               <FormItem>
                 <FormLabel>Password</FormLabel>
                 <FormControl>
-                  <Input type="password" {...field} />
+                  <Input
+                    type="password"
+                    data-testid="password-input"
+                    {...field}
+                  />
                 </FormControl>
                 <FormMessage />
               </FormItem>
             )}
           />
-          <Button type="submit" className="w-full">
+          <Button type="submit" data-testid="submit-btn" className="w-full">
             {isSignUp ? "Sign Up" : "Sign In"}
           </Button>
         </form>
@@ -178,6 +182,7 @@ export default function AuthForm() {
 
       <div className="mt-4">
         <Button
+          data-testid="github-btn"
           onClick={signInWithGithub}
           variant="outline"
           className="flex w-full items-center justify-center gap-2"
